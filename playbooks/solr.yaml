@@ -1,0 +1,7 @@
+---
+- name: Install the solr application locally
+  connection: local
+  hosts: localhost
+  roles:
+    - computate_org.spine.solr
+
