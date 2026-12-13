@@ -9,11 +9,23 @@ mkdir -p ~/.ansible/collections/ansible_collections
 ansible-galaxy collection init --init-path ~/.ansible/collections/ansible_collections computate_org.spine
 ```
 
+Generate Ansible Galaxy API token. 
+
+- Visit https://galaxy.ansible.com/ui/token/
+- Log in
+- Click `Load token`
+- Copy the token to the clipboard
+- Visit the `Actions secrets and variables` settings for the GitHub organization `computate-org`: https://github.com/organizations/computate-org/settings/secrets/actions
+- Click `New organization secret`
+  - Name: `ANSIBLE_GALAXY_TOKEN`
+  - Value: paste your new Ansible Galaxy API token here
+  - Click `Add secret`
+
 Set up the GitHub actions. 
 
 ```bash
-mkdir -p ~/.ansible/collections/ansible_collections/computate_org/spine/.github/workflows/
-cat >> ~/.ansible/collections/ansible_collections/computate_org/spine/.github/workflows/release.yml <<EOF
+mkdir -p ~/.ansible/collections/ansible_collections/computate_org/spine/.github/workflows && \
+cat > ~/.ansible/collections/ansible_collections/computate_org/spine/.github/workflows/release.yml <<'EOF'
 name: Release to Ansible Galaxy
 
 on:
@@ -47,9 +59,10 @@ jobs:
       - name: Publish collection to Galaxy
         env:
           ANSIBLE_GALAXY_SERVER_LIST: release_galaxy
-          ANSIBLE_GALAXY_SERVER_RELEASE_GALAXY_URL: https://ansible.com
+          ANSIBLE_GALAXY_SERVER_RELEASE_GALAXY_URL: https://galaxy.ansible.com
           ANSIBLE_GALAXY_SERVER_RELEASE_GALAXY_TOKEN: ${{ secrets.ANSIBLE_GALAXY_TOKEN }}
         run: ansible-galaxy collection publish computate_org-spine-*.tar.gz
 
 EOF
+```
 
