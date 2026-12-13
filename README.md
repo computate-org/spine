@@ -9,14 +9,23 @@ mkdir -p ~/.ansible/collections/ansible_collections
 ansible-galaxy collection init --init-path ~/.ansible/collections/ansible_collections computate_org.spine
 ```
 
+Update the meta data. 
+
+```bash
+cat > ~/.ansible/collections/ansible_collections/computate_org/spine/meta/runtime.yml <<'EOF'
+---
+requires_ansible: ">=2.15.0"
+EOF
+```
+
 Generate Ansible Galaxy API token. 
 
 - Visit https://galaxy.ansible.com/ui/token/
 - Log in
 - Click `Load token`
 - Copy the token to the clipboard
-- Visit the `Actions secrets and variables` settings for the GitHub organization `computate-org`: https://github.com/organizations/computate-org/settings/secrets/actions
-- Click `New organization secret`
+- Visit the `Actions secrets and variables` settings for the GitHub repo: https://github.com/computate-org/spine/settings/secrets/actions
+- Click `New repository secret`
   - Name: `ANSIBLE_GALAXY_TOKEN`
   - Value: paste your new Ansible Galaxy API token here
   - Click `Add secret`
@@ -62,7 +71,6 @@ jobs:
           ANSIBLE_GALAXY_SERVER_RELEASE_GALAXY_URL: https://galaxy.ansible.com
           ANSIBLE_GALAXY_SERVER_RELEASE_GALAXY_TOKEN: ${{ secrets.ANSIBLE_GALAXY_TOKEN }}
         run: ansible-galaxy collection publish computate_org-spine-*.tar.gz
-
 EOF
 ```
 
