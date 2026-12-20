@@ -1,0 +1,12 @@
+---
+- name: Install the zookeeper, solr, and postgres applications locally
+  connection: local
+  hosts: localhost
+  roles:
+    - computate_org.spine.zookeeper
+    - computate_org.spine.solr
+    - computate_org.spine.postgres
+    - computate_org.spine.computate_base
+    - computate_org.spine.computate_search
+    - computate_org.spine.computate_vertx
+    - computate_org.spine.spine

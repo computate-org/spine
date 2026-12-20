@@ -1,0 +1,7 @@
+---
+- name: Install the computate-base repo
+  connection: local
+  hosts: localhost
+  roles:
+    - computate_org.spine.computate_base
+

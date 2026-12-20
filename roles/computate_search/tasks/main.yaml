@@ -1,0 +1,34 @@
+---
+- name: Check for the {{ APP_NAME }} README file
+  stat:
+    path: "{{ APP_README }}"
+  register: APP_README_PATH
+- name: "Clone the {{ APP_REPO_HTTPS }} source code into {{ APP_SRC }}"
+  ansible.builtin.git:
+    repo: "{{ APP_REPO_HTTPS }}"
+    dest: "{{ APP_SRC }}"
+    version: "{{ APP_TAG }}"
+    depth: 1
+  ignore_errors: true
+  when: not APP_README_PATH.stat.exists
+  register: CLONE_REPO
+- name: Add upstream remote URL to {{ APP_REPO_HTTPS }} repo
+  community.general.git_config:
+    name: remote.upstream.url
+    value: "{{ APP_REPO_HTTPS }}"
+    repo: "{{ APP_SRC }}"
+    scope: local
+- name: Configure upstream remote fetch refspec for {{ APP_REPO_HTTPS }}
+  community.general.git_config:
+    name: remote.upstream.fetch
+    value: "+refs/heads/*:refs/remotes/upstream/*"
+    repo: "{{ APP_SRC }}"
+    scope: local
+- name: |
+    Run mvn clean install in {{ APP_SRC }}
+  shell:
+    cmd: mvn clean install
+    chdir: "{{ APP_SRC }}"
+
+
+

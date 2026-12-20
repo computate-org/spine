@@ -1,0 +1,10 @@
+APP_NAME: computate-vertx
+APP_DISPLAY_NAME: Computate Vert.x
+APP_GENERIC_NAME: Java Vert.x reactive framework related code for SPINE programs. 
+APP_USER: "{{ lookup('env', 'USER') }}"
+APP_PREFIX: "{{ lookup('env', 'HOME') }}/.local"
+APP_SRC: "{{ APP_PREFIX }}/src/{{ APP_NAME }}"
+APP_README: "{{ APP_SRC }}/README.md"
+APP_REPO_SSH: ssh://git@codeberg.org/computateorg/{{ APP_NAME }}.git
+APP_REPO_HTTPS: https://codeberg.org/computateorg/{{ APP_NAME }}.git
+APP_TAG: main
